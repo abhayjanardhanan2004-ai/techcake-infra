@@ -104,3 +104,98 @@ The initial lab verification used the AWS account root identity. For routine dev
 - 50%, 80%, and 100% actual cost notifications configured.
 - Native S3 state locking demonstrated.
 - Development Terraform plan completed with no changes.
+
+## Task 2 — Reusable Terraform Modules
+
+### Overview
+
+Task 2 extends the Terraform foundation with reusable AWS infrastructure modules and separate development and staging environments.
+
+### Repository Structure
+
+- `modules/vpc/` — VPC, public/private subnets, Internet Gateway, route tables, optional NAT Gateway, and S3 Gateway Endpoint.
+- `modules/security_groups/` — tiered security groups for ALB, application, database, and cache.
+- `modules/rds/` — RDS subnet group, parameter group, and database instance restored from a snapshot.
+- `modules/elasticache/` — Valkey replication group and subnet group.
+- `environments/dev/` — development environment configuration.
+- `environments/staging/` — staging environment configuration.
+
+Each module contains:
+- `variables.tf` — typed and described input variables.
+- `main.tf` — infrastructure resources.
+- `outputs.tf` — values exported for use by other modules.
+
+### Module Inputs and Outputs
+
+| Module | Important inputs | Important outputs |
+|---|---|---|
+| VPC | CIDR, AZs, subnet CIDRs, NAT setting | VPC ID, subnet IDs, S3 endpoint ID |
+| Security Groups | VPC ID, ingress CIDRs, application and database ports | ALB, App, Data and Cache SG IDs |
+| RDS | Snapshot ID, subnet IDs, SG IDs, instance class, Multi-AZ | DB endpoint, address, port |
+| ElastiCache | Private subnet IDs, SG IDs, engine, node type | Replication group ID, cache endpoint |
+
+The environment configurations connect module outputs to other modules. For example, VPC private subnet IDs are passed to both RDS and ElastiCache. Security group IDs are passed to the corresponding database and cache resources.
+
+### Development Environment
+
+- Environment CIDR: `10.30.0.0/16`
+- Availability Zones: `ap-south-1a`, `ap-south-1b`
+- NAT Gateway: Disabled
+- RDS: Single-AZ
+- RDS snapshot: `djangov-rds-snapshot`
+- Cache engine: Valkey 7.2
+- Cache node type: `cache.t4g.micro`
+
+Development plan result:
+
+`Plan: 28 to add, 0 to change, 0 to destroy.`
+
+The plan was generated and saved for review. Infrastructure has not yet been applied.
+
+### Staging Environment
+
+- Environment CIDR: `10.31.0.0/16`
+- Availability Zones: `ap-south-1a`, `ap-south-1b`
+- NAT Gateway: Disabled
+- RDS: Multi-AZ enabled
+- Cache engine: Valkey 7.2
+- Cache node type: `cache.t4g.micro`
+
+Staging uses a separate S3 state key:
+
+`staging/terraform.tfstate`
+
+Staging plan result:
+
+`Plan: 28 to add, 0 to change, 0 to destroy.`
+
+Staging was validated and planned only. It was not applied.
+
+### Environment State Isolation
+
+Both environments use the same private S3 backend bucket but separate state keys:
+
+- Development: `dev/terraform.tfstate`
+- Staging: `staging/terraform.tfstate`
+
+Native S3 lock files are enabled with `use_lockfile = true`.
+
+### Validation
+
+The reusable modules and environment configurations were checked using:
+
+- `terraform fmt`
+- `terraform validate`
+- `terraform plan`
+
+The development and staging configurations validated successfully. Both plans showed 28 resources to add, with no changes or destructions.
+
+### Cost and Deployment Safety
+
+Terraform plans do not create the planned infrastructure. Review AWS pricing before applying either environment.
+
+The RDS snapshot used for restoration contains a 400 GB database. Confirm storage and database costs before deployment. Staging Multi-AZ RDS can increase costs further.
+
+Staging is intended for plan-only verification and must not be applied unless explicitly required and approved.
+
+Sensitive variable files such as `dev.tfvars` and `staging.tfvars` are excluded through `.gitignore` and must not be committed.
