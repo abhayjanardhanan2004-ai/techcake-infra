@@ -199,3 +199,48 @@ The RDS snapshot used for restoration contains a 400 GB database. Confirm storag
 Staging is intended for plan-only verification and must not be applied unless explicitly required and approved.
 
 Sensitive variable files such as `dev.tfvars` and `staging.tfvars` are excluded through `.gitignore` and must not be committed.
+
+### December 2026 Cost Review
+
+Cost Explorer was checked for 1–7 December 2026 using the UnblendedCost metric.
+
+Observed service costs (USD):
+
+| AWS service | Observed cost |
+|---|---:|
+| Amazon ElastiCache | 0.00 |
+| Amazon EC2 - Compute | 0.00 |
+| Amazon Elastic Load Balancing | 0.0001538311 |
+| Amazon RDS | -0.0000000322 |
+| Amazon S3 | 0.0000119624 |
+| AWS CloudShell | 0.0000186768 |
+
+The overall Cost Explorer result was approximately 0 USD for the selected period. The result was marked Estimated, so it is not a final invoice. Small negative values may represent credits or billing adjustments.
+
+These figures describe observed usage only. They are not estimates of the cost of deploying the planned development or staging environments.
+
+### Deployment and Database Verification Status
+
+The development environment was temporarily deployed to verify the restored database and was destroyed after successful testing.
+
+Completed activities:
+
+- Applied the Dev Terraform configuration: 28 resources created successfully.
+- Restored the 400 GB encrypted MySQL snapshot into the Dev RDS instance.
+- Confirmed the restored RDS instance was available, running MySQL 8.4.11, and configured as Single-AZ.
+- Created a temporary EC2 test instance with Systems Manager access.
+- Connected to the Dev RDS database from the test instance using the MySQL client and verified the database version and user.
+- Created and queried a `terraform_task2_verification` test record successfully.
+- Terminated the temporary EC2 test instance and removed its temporary IAM role and instance profile.
+- Deleted the temporary Dev database password from SSM Parameter Store.
+- Destroyed all 28 temporary Dev Terraform resources after verification.
+
+Final cleanup verification:
+
+- Terraform state contains only `aws_budgets_budget.monthly`.
+- The existing S3 Terraform backend was preserved.
+- The USD 40 monthly budget was preserved.
+- Staging was validated and planned only. It was never applied.
+- Production resources were not part of this deployment or cleanup.
+
+The RDS snapshot `djangov-rds-snapshot` was retained. Snapshot storage may continue to incur AWS charges.
