@@ -52,7 +52,7 @@ The budget sends notifications; it does not automatically stop resources.
 ## Verification
 Terraform initialization, validation, planning, and apply completed successfully. The monthly budget is managed in remote Terraform state.
 
-Native S3 locking is configured. A concurrent lock-conflict demonstration is not yet verified.
+Native S3 locking is configured and concurrent lock contention was successfully demonstrated. A second Terraform plan was rejected with HTTP 412 PreconditionFailed while the first plan held the lock. The first plan completed with no changes.
 
 ## Cost Awareness
 Review AWS Billing and Cost Explorer regularly. Remove temporary resources when no longer required.
