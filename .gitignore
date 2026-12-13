@@ -3,13 +3,20 @@
 *.tfstate
 *.tfstate.*
 *.tfplan
+*.tfstate.backup
 crash.log
 crash.*.log
 
 # Variable files and secrets
 *.tfvars
 *.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
 *.pem
+
+# Terraform CLI configuration
+.terraformrc
+terraform.rc
 
 # Override files
 override.tf
