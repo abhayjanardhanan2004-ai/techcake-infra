@@ -1,0 +1,25 @@
+RDS RESTORED DATA VERIFICATION - HISTORICAL EVIDENCE
+
+Environment: Dev
+Database instance: techcake-dev-db
+Database engine: MySQL
+Snapshot restore: Completed successfully
+
+Historical verification documented in README.md:
+- Connected to the restored RDS database from a temporary EC2 instance.
+- Used AWS Systems Manager Session Manager.
+- Verified the database version and database user.
+- Created and queried the terraform_task2_verification test record.
+- The historical task verification was successful.
+
+Verification SQL:
+SELECT * FROM terraform_task2_verification;
+
+Evidence limitation:
+The original SQL query output was not retained in the repository.
+The successful query is documented in the historical Task 2 README section.
+This note records that history; it is not a new live database test.
+
+Cleanup:
+The temporary EC2 test instance and associated temporary IAM resources
+were removed after verification.
