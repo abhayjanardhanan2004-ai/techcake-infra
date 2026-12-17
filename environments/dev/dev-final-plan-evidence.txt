@@ -1,0 +1,35 @@
+module.vpc.aws_vpc.this: Refreshing state... [id=vpc-076168457a41a635c]
+module.rds.aws_db_parameter_group.this: Refreshing state... [id=techcake-dev-db-parameter-group]
+module.vpc.data.aws_region.current: Reading...
+module.vpc.data.aws_region.current: Read complete after 0s [id=ap-south-1]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-0ddf669e2d71f8a48]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-0b40e20a1534bd461]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0f30eb10f871e1d77]
+module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-02b81e69d7f28d5d8]
+module.vpc.aws_internet_gateway.this: Refreshing state... [id=igw-09f854e96c54f83ac]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-063843281eb486f3c]
+module.security_groups.aws_security_group.data: Refreshing state... [id=sg-08db9666764ad23b0]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0a4c9232d50f9b946]
+module.security_groups.aws_security_group.cache: Refreshing state... [id=sg-0542363af609ea3c9]
+module.security_groups.aws_security_group.alb: Refreshing state... [id=sg-09b4f9a7eced3aa46]
+module.security_groups.aws_security_group.app: Refreshing state... [id=sg-0dd0c52807745fca0]
+module.vpc.aws_route_table.public: Refreshing state... [id=rtb-081f1c274e1ecba8c]
+module.security_groups.aws_vpc_security_group_ingress_rule.alb_https["0.0.0.0/0"]: Refreshing state... [id=sgr-01d820e376b800a1d]
+module.security_groups.aws_vpc_security_group_ingress_rule.alb_http["0.0.0.0/0"]: Refreshing state... [id=sgr-0b120c93ccf08ca57]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-0ff25f7b21bd71f0f]
+module.elasticache.aws_elasticache_subnet_group.this: Refreshing state... [id=techcake-dev-cache-subnet-group]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-0fe1c121ef2b8d0d3]
+module.rds.aws_db_subnet_group.this: Refreshing state... [id=techcake-dev-db-subnet-group]
+module.security_groups.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-03b88cc745e89bf22]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0caa83e824026c0ff]
+module.security_groups.aws_vpc_security_group_ingress_rule.data_from_app: Refreshing state... [id=sgr-016eca335dded54b5]
+module.security_groups.aws_vpc_security_group_ingress_rule.cache_from_app: Refreshing state... [id=sgr-0a1db414bdef52ebc]
+module.vpc.aws_vpc_endpoint.s3: Refreshing state... [id=vpce-04fa32763469acf0b]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-09523b8d822dea679]
+module.rds.aws_db_instance.this: Refreshing state... [id=db-DZWRV6NVPULR4ICGRUYXP2IROI]
+module.elasticache.aws_elasticache_replication_group.this: Refreshing state... [id=techcake-dev-cache]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

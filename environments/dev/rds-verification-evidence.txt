@@ -1,0 +1,10 @@
+---------------------
+|DescribeDBInstances|
++-------------------+
+|  techcake-dev-db  |
+|  available        |
+|  mysql            |
+|  8.4.13           |
+|  db.t3.micro      |
+|  False            |
++-------------------+

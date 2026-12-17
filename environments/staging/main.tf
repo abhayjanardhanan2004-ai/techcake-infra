@@ -9,8 +9,9 @@ terraform {
   }
 
   backend "s3" {
-    bucket       = "techcake-terraform-state-451782721864-ap-south-1"
-    key          = "staging/terraform.tfstate"
+    bucket       = "techcake-terraform-state-035242334216-ap-south-1"
+    key          = "environments/staging/terraform.tfstate"
+    encrypt      = true
     region       = "ap-south-1"
     use_lockfile = true
   }

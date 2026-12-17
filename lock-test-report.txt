@@ -1,0 +1,25 @@
+TERRAFORM S3 STATE LOCKING VERIFICATION
+
+Backend: Amazon S3
+Bucket: techcake-terraform-state-035242334216-ap-south-1
+Region: ap-south-1 (Mumbai)
+
+Lock-Test State File:
+lock-test/terraform.tfstate
+
+Locking Configuration:
+use_lockfile = true
+
+Locking Test:
+A concurrent Terraform locking test produced an HTTP 412 PreconditionFailed error when Terraform attempted to acquire an already-held lock.
+
+This demonstrated that the S3 backend prevents conflicting state-lock acquisition.
+
+Additional Verification:
+1. The main development state file exists in S3.
+2. A separate lock-test state file exists in S3.
+3. S3 native state locking is enabled.
+4. Backend encryption is enabled.
+
+Conclusion:
+Terraform remote state storage and native S3 state locking are configured and verified.

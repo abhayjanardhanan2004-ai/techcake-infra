@@ -23,7 +23,6 @@ module "rds" {
   source = "../../modules/rds"
 
   name                    = "techcake-dev-db"
-  snapshot_identifier     = var.snapshot_identifier
   subnet_ids              = module.vpc.private_subnet_ids
   security_group_ids      = [module.security_groups.data_security_group_id]
   instance_class          = var.db_instance_class
@@ -39,7 +38,7 @@ module "elasticache" {
   source = "../../modules/elasticache"
 
   name               = "techcake-dev-cache"
-  subnet_ids         = module.vpc.private_subnet_ids
+  subnet_ids         = [module.vpc.private_subnet_ids[1]]
   security_group_ids = [module.security_groups.cache_security_group_id]
   engine             = "valkey"
   engine_version     = "7.2"

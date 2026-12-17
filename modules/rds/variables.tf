@@ -4,8 +4,33 @@ variable "name" {
 }
 
 variable "snapshot_identifier" {
-  description = "Manual RDS snapshot identifier to restore"
+  description = "Optional RDS snapshot identifier to restore"
   type        = string
+  default     = null
+}
+
+variable "master_username" {
+  description = "Master username for a new database"
+  type        = string
+  default     = "dbadmin"
+}
+
+variable "database_name" {
+  description = "Initial database name for a new database"
+  type        = string
+  default     = "techcakedb"
+}
+
+variable "allocated_storage" {
+  description = "Allocated database storage in GB for a new database"
+  type        = number
+  default     = 20
+}
+
+variable "storage_type" {
+  description = "RDS storage type for a new database"
+  type        = string
+  default     = "gp3"
 }
 
 variable "subnet_ids" {

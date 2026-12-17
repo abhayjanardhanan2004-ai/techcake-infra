@@ -221,7 +221,7 @@ The plan was generated and saved for review. Infrastructure has not yet been app
 
 Staging uses a separate S3 state key:
 
-`staging/terraform.tfstate`
+`environments/staging/terraform.tfstate`
 
 Staging plan result:
 
@@ -233,8 +233,9 @@ Staging was validated and planned only. It was not applied.
 
 Both environments use the same private S3 backend bucket but separate state keys:
 
-- Development: `dev/terraform.tfstate`
-- Staging: `staging/terraform.tfstate`
+- Development: `environments/dev/terraform.tfstate`
+- Staging: `environments/staging/terraform.tfstate`
+- Legacy budget state: `dev/terraform.tfstate`
 
 Native S3 lock files are enabled with `use_lockfile = true`.
 
@@ -246,7 +247,7 @@ The reusable modules and environment configurations were checked using:
 - `terraform validate`
 - `terraform plan`
 
-The development and staging configurations validated successfully. Both plans showed 28 resources to add, with no changes or destructions.
+Current December 2026 verification: Dev plan reported no changes. Staging passed `terraform validate` with `-backend=false`. No current staging plan was generated because its example snapshot ID is a placeholder.
 
 ### Cost and Deployment Safety
 
@@ -256,7 +257,7 @@ The RDS snapshot used for restoration contains a 400 GB database. Confirm storag
 
 Staging is intended for plan-only verification and must not be applied unless explicitly required and approved.
 
-Sensitive variable files such as `dev.tfvars` and `staging.tfvars` are excluded through `.gitignore` and must not be committed.
+Actual variable files such as `dev.tfvars` and `staging.tfvars` are excluded by `.gitignore`. The safe template `staging.tfvars.example` is included in the repository.
 
 ### December 2026 Cost Review
 
@@ -277,7 +278,7 @@ The overall Cost Explorer result was approximately 0 USD for the selected period
 
 These figures describe observed usage only. They are not estimates of the cost of deploying the planned development or staging environments.
 
-### Deployment and Database Verification Status
+### Historical Task 2 Deployment and Database Verification
 
 The development environment was temporarily deployed to verify the restored database and was destroyed after successful testing.
 
@@ -302,3 +303,66 @@ Final cleanup verification:
 - Production resources were not part of this deployment or cleanup.
 
 The RDS snapshot `djangov-rds-snapshot` was retained. Snapshot storage may continue to incur AWS charges.
+
+## Current Dev Environment Deployment — December 2026
+
+The modular Dev environment was deployed in AWS account `035242334216`
+in the Mumbai region (`ap-south-1`).
+
+### Infrastructure
+
+- VPC CIDR: `10.30.0.0/16`
+- Two Availability Zones: `ap-south-1a` and `ap-south-1b`
+- Two public and two private subnets
+- Internet Gateway and S3 Gateway VPC Endpoint
+- No NAT Gateway
+- Separate ALB, App, Data and Cache security groups
+
+### Database
+
+- RDS identifier: `techcake-dev-db`
+- Engine: MySQL 8.4.13
+- Instance class: `db.t3.micro`
+- Storage: 20 GB gp3
+- Availability: Single-AZ
+- Database: `techcakedb`
+- Master password managed by AWS Secrets Manager
+
+This deployment uses a fresh database, not the earlier 400 GB snapshot restoration.
+
+### Cache
+
+- Replication group: `techcake-dev-cache`
+- Engine: Valkey 7.2
+- Node type: `cache.t4g.micro`
+- Status: Available
+- One cache node in a private subnet
+
+### Terraform State and Verification
+
+The active modular Dev environment uses:
+
+- S3 bucket: `techcake-terraform-state-035242334216-ap-south-1`
+- State key: `environments/dev/terraform.tfstate`
+- Encryption: Enabled
+- Native S3 locking: Enabled with `use_lockfile = true`
+
+The legacy budget state remains separately stored at `dev/terraform.tfstate`.
+It tracks the existing `techcake-monthly-budget` and has been preserved.
+
+Final Terraform plan result:
+
+`No changes. Your infrastructure matches the configuration.`
+
+RDS and ElastiCache were independently verified as available.
+
+Evidence files are stored in:
+
+- `environments/dev/dev-final-plan-evidence.txt`
+- `environments/dev/rds-verification-evidence.txt`
+- `environments/dev/elasticache-verification-evidence.txt`
+- `evidence/dev-backend-config.txt`
+- `evidence/terraform-lock-error.txt`
+
+The monthly AWS budget is $40 USD. Review actual AWS billing and service
+usage regularly. The deployed resources may incur charges.

@@ -1,0 +1,16 @@
+TERRAFORM S3 STATE LOCK ERROR
+
+Error: Error acquiring the state lock
+
+HTTP Status Code: 412
+Error: PreconditionFailed
+
+Reason:
+Terraform attempted to acquire a lock that was already held.
+
+Backend: Amazon S3
+Locking Method: S3 Native Lockfile
+Configuration: use_lockfile = true
+
+Result:
+Terraform prevented the conflicting lock acquisition.

@@ -18,10 +18,6 @@ variable "private_subnet_cidrs" {
   type        = list(string)
 }
 
-variable "snapshot_identifier" {
-  description = "Existing RDS snapshot to restore"
-  type        = string
-}
 
 variable "db_instance_class" {
   description = "RDS instance class"
