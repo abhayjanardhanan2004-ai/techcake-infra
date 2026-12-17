@@ -1,0 +1,25 @@
+STAGING TERRAFORM PLAN EVIDENCE
+
+Environment: staging
+AWS Region: ap-south-1
+Terraform backend key: environments/staging/terraform.tfstate
+
+Original staging plan result:
+Plan: 28 to add, 0 to change, 0 to destroy.
+
+Planned configuration:
+- VPC CIDR: 10.31.0.0/16
+- Two public and two private subnets across two Availability Zones
+- NAT Gateway disabled
+- S3 Gateway VPC endpoint enabled
+- RDS Multi-AZ enabled
+- ElastiCache configured in private subnets
+
+Important execution history:
+The staging plan was subsequently applied accidentally.
+The ElastiCache replication group failed to create and was deleted separately.
+Terraform then destroyed the 27 remaining managed resources.
+The staging Terraform state was confirmed empty after cleanup.
+
+This file records the original plan result and subsequent cleanup.
+It does not represent a currently deployed staging environment.
