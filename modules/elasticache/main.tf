@@ -20,9 +20,13 @@ resource "aws_elasticache_replication_group" "this" {
   subnet_group_name  = aws_elasticache_subnet_group.this.name
   security_group_ids = var.security_group_ids
 
+  # Security: encrypt cached data at rest and in transit
+  at_rest_encryption_enabled = true
+  transit_encryption_enabled = true
+  transit_encryption_mode    = "preferred"
+
   automatic_failover_enabled = var.num_cache_nodes > 1
   multi_az_enabled           = var.num_cache_nodes > 1
-
   tags = merge(var.tags, {
     Name = var.name
   })
